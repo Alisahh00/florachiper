@@ -9,12 +9,14 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   background: var(--bg);
   color: var(--ink);
+  overflow-x: clip;
 }
 
 .app-shell {
   max-width: 1180px;
   margin: 0 auto;
   padding: 20px;
+  overflow-x: clip;
 }
 
 .topbar {
@@ -69,10 +71,12 @@ body {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   background: var(--surface-2);
   padding: 4px;
   border-radius: 999px;
+  max-width: 100%;
 }
 
 .tab {
@@ -95,6 +99,8 @@ body {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 18px;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 @media (max-width: 900px) {
@@ -119,6 +125,8 @@ body {
   padding: 16px;
   box-shadow: var(--shadow);
   min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .ref-badge {
@@ -134,7 +142,7 @@ body {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -151,6 +159,7 @@ body {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
+  min-width: 0;
 }
 
 .stem-btn:hover {
@@ -257,9 +266,10 @@ textarea {
 .uploaded-bar .btn {
   width: 100%;
 }
+
 .row-inline {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -274,6 +284,7 @@ textarea {
 .checkbox-row input {
   width: auto;
   margin: 0;
+  flex-shrink: 0;
 }
 
 .actions,
@@ -292,6 +303,7 @@ textarea {
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
+  min-width: 0;
 }
 
 .btn.primary {
@@ -328,9 +340,10 @@ textarea {
 
 .slot-strip {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
+  width: 100%;
 }
 
 .slot-chip {
@@ -341,6 +354,8 @@ textarea {
   font-size: 0.78rem;
   cursor: pointer;
   background: var(--surface-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .slot-chip.active {
@@ -355,6 +370,7 @@ textarea {
   overflow: hidden;
   border: 1px solid var(--border);
   background: #faf6f0;
+  max-width: 100%;
 }
 
 #bouquetCanvas {
@@ -459,17 +475,19 @@ textarea {
 
 /* Slot strip */
 #slotStrip .slot-chip-inner {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
   min-width: 0;
 }
 
 #slotStrip .slot-thumb {
-  width: 16px;
-  height: 16px;
-  max-width: 16px;
-  max-height: 16px;
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
   object-fit: contain;
   border-radius: 3px;
   flex-shrink: 0;
@@ -577,4 +595,48 @@ textarea {
 .ribbon-dd-item:hover,
 .ribbon-dd-item.active {
   background: #f2ebe1;
+}
+
+/* ===== Mobile Polish ===== */
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .ref-card,
+  .form-card,
+  .bouquet-stage-wrap {
+    padding: 12px;
+  }
+
+  .tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tab {
+    flex: 1 1 0;
+    padding: 8px 6px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .slot-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .slot-chip {
+    padding: 7px 5px;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .actions .btn,
+  .stage-actions .btn {
+    flex: 1 1 calc(50% - 4px);
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
 }
