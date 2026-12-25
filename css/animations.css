@@ -310,7 +310,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Desktop / Laptop: kertas surat landscape */
+/* Desktop / Laptop: kertas surat landscape + teks lebih nyaman dibaca */
 @media (min-width: 900px) {
   .letter-modal-card {
     width: fit-content;
@@ -319,18 +319,31 @@
   }
 
   .letter-sheet {
-    width: min(740px, 86vw);
-    min-width: 520px;
+    width: min(760px, 86vw);
+    min-width: 540px;
     max-width: 86vw;
-    max-height: 72vh;
-    padding: 26px 36px 104px;
+    max-height: 74vh;
+    padding: 28px 40px 108px;
     border-radius: 16px;
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(247, 239, 223, 0.62) 0%,
+        rgba(244, 234, 214, 0.56) 72%,
+        rgba(234, 220, 196, 0.92) 100%
+      ),
+      url("../assets/papper.jpeg");
     background-position: left bottom;
   }
 
+  .letter-label {
+    font-size: 0.78rem;
+  }
+
   .letter-text {
-    font-size: 1.08rem;
-    line-height: 1.72;
+    font-size: 1.24rem;
+    line-height: 1.82;
+    font-weight: 500;
   }
 }
 
