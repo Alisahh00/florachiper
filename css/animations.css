@@ -52,7 +52,7 @@
   animation: modalPopIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Envelope stage (disappears completely once clicked) */
+/* Envelope stage (amplop.png transparan, gerak bareng + hati kecil) */
 .letter-envelope {
   position: relative;
   z-index: 2;
@@ -62,6 +62,36 @@
   cursor: pointer;
   transform-style: preserve-3d;
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.letter-envelope.is-image {
+  width: min(340px, 86vw);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-top: 0;
+  background: url("../assets/amplop.png") center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 36px rgba(24, 16, 11, 0.38));
+  animation: envFloatAll 4.2s ease-in-out infinite;
+}
+
+.letter-envelope.is-image:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.03) rotate(-1deg);
+  filter: drop-shadow(0 24px 44px rgba(24, 16, 11, 0.46));
+}
+
+.letter-envelope.is-image:active {
+  transform: scale(0.96);
+}
+
+.letter-envelope.is-image .env-back,
+.letter-envelope.is-image .env-flap,
+.letter-envelope.is-image .env-front,
+.letter-envelope.is-image .env-leaves,
+.letter-envelope.is-image .env-sparkles {
+  display: none;
 }
 
 .letter-envelope.is-hidden {
@@ -124,6 +154,28 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
+.letter-envelope.is-image .letter-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  margin-top: 0;
+}
+
+.env-mini-heart {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #d8b58a;
+  clip-path: path("M6 10.6C6 10.6 1 7.4 1 3.9C1 2.1 2.4 0.8 4 0.8C4.9 0.8 5.6 1.3 6 2C6.4 1.3 7.1 0.8 8 0.8C9.6 0.8 11 2.1 11 3.9C11 7.4 6 10.6 6 10.6Z");
+  opacity: 0;
+  pointer-events: none;
+  animation: miniHeartDrift 3.2s ease-in-out infinite;
+}
+
+.env-mini-heart.h1 { right: 8%; top: 18%; animation-delay: 0s; }
+.env-mini-heart.h2 { right: 2%; top: 30%; width: 9px; height: 9px; animation-delay: 1.1s; }
+
 .env-leaves {
   position: absolute;
   bottom: -6px;
@@ -160,7 +212,7 @@
   pointer-events: none;
 }
 
-/* Open letter sheet (replaces envelope, fits text, scrolls if long) */
+/* Open letter sheet (papper.jpeg, replaces envelope, fits text, scrolls if long) */
 .letter-sheet {
   position: relative;
   z-index: 5;
@@ -175,20 +227,20 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(107, 74, 46, 0.45) transparent;
-  padding: 20px 24px 104px; /* ruang bawah aman untuk ilustrasi pena bulu di paper.jpeg */
+  padding: 22px 26px 116px;
   border-radius: 14px;
   border: 1.5px solid #9d7b56;
-  background-color: #efe2c4;
+  background-color: #eadcc4;
   background-image:
     linear-gradient(
       to bottom,
-      rgba(246, 236, 212, 0.42) 0%,
-      rgba(246, 236, 212, 0.42) 78%,
-      rgba(239, 226, 196, 0.94) 100%
+      rgba(244, 234, 214, 0.45) 0%,
+      rgba(244, 234, 214, 0.45) 72%,
+      rgba(234, 220, 196, 0.92) 100%
     ),
-    url("../assets/paper.jpeg");
+    url("../assets/papper.jpeg");
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   color: #3a2718;
   box-shadow:
     inset 0 0 24px rgba(92, 64, 36, 0.16),
@@ -270,9 +322,10 @@
     width: min(740px, 86vw);
     min-width: 520px;
     max-width: 86vw;
-    max-height: 70vh;
-    padding: 24px 36px 96px;
+    max-height: 72vh;
+    padding: 26px 36px 104px;
     border-radius: 16px;
+    background-position: left bottom;
   }
 
   .letter-text {
@@ -437,6 +490,18 @@
   }
 }
 
+@keyframes envFloatAll {
+  0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+  50% { transform: translateY(-7px) rotate(0.9deg); }
+}
+
+@keyframes miniHeartDrift {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.75) rotate(-8deg); }
+  30% { opacity: 0.9; }
+  80% { opacity: 0.65; }
+  100% { opacity: 0; transform: translate(6px, -20px) scale(1.05) rotate(12deg); }
+}
+
 @keyframes backdropFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -494,10 +559,13 @@
   .letter-modal-card,
   .letter-backdrop,
   .letter-envelope,
+  .letter-envelope.is-image,
   .letter-envelope.is-open .env-flap,
   .letter-envelope.is-open .env-leaves-left,
   .letter-envelope.is-open .env-leaves-right,
+  .env-mini-heart,
   .letter-sheet,
+  .letter-heart,
   .fx-star,
   .fx-dot-spark,
   .fx-falling-leaf,
