@@ -6,6 +6,8 @@ import {
   animateTieBouquet,
   triggerWiltedBouquetOverlay,
   clearWiltedBouquetOverlay,
+  showLetterEnvelope,
+  closeLetterStage,
 } from "./animator.js";
 import { renderBouquetCanvas, exportCanvasPng } from "./exporter.js";
 
@@ -25,9 +27,6 @@ const state = {
   swayPhase: 0,
   lastInspect: {},
 };
-
-let pendingPlaintext = "";
-let isLetterRevealed = false;
 
 const getActiveBouquet = () =>
   state.activeTab === "open" ? state.bouquets.open : state.bouquets.send;
@@ -51,9 +50,6 @@ const els = {
   decryptBtn: document.getElementById("decryptBtn"),
   decryptStatus: document.getElementById("decryptStatus"),
   letterStage: document.getElementById("letterStage"),
-  letterEnvelope: document.getElementById("letterEnvelope"),
-  letterText: document.getElementById("letterText"),
-  closeLetterBtn: document.getElementById("closeLetterBtn"),
   inspectJson: document.getElementById("inspectJson"),
   bouquetCanvas: document.getElementById("bouquetCanvas"),
   fxLayer: document.getElementById("fxLayer"),
@@ -66,67 +62,8 @@ const els = {
   clearPngBtn: document.getElementById("clearPngBtn"),
 };
 
-function bindLetterPaperClick() {
-  const paper = els.letterEnvelope?.querySelector("#letterPaper");
-  if (!paper) return;
-
-  paper.setAttribute("role", "button");
-  paper.setAttribute("tabindex", "0");
-  paper.setAttribute("aria-expanded", "false");
-
-  const reveal = () => {
-    if (isLetterRevealed || !pendingPlaintext) return;
-    isLetterRevealed = true;
-    const textEl = els.letterEnvelope?.querySelector("#letterText");
-    if (textEl) {
-      textEl.textContent = pendingPlaintext;
-    }
-    els.letterEnvelope?.classList.add("is-revealed");
-    paper.setAttribute("aria-expanded", "true");
-  };
-
-  paper.addEventListener("click", reveal);
-  paper.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      reveal();
-    }
-  });
-}
-
-function showLetterAnimation(plaintext) {
-  if (!els.letterStage || !els.letterEnvelope || !els.letterText) return;
-
-  clearWiltedBouquetOverlay();
-  pendingPlaintext = plaintext;
-  isLetterRevealed = false;
-  els.letterStage.classList.remove("hidden");
-
-  const currentEnv = els.letterEnvelope;
-  currentEnv.classList.remove("is-open", "is-revealed");
-
-  const freshEnv = currentEnv.cloneNode(true);
-  currentEnv.replaceWith(freshEnv);
-  els.letterEnvelope = freshEnv;
-  els.letterText = freshEnv.querySelector("#letterText");
-  if (els.letterText) {
-    els.letterText.textContent = "";
-  }
-
-  bindLetterPaperClick();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      els.letterEnvelope.classList.add("is-open");
-    });
-  });
-}
-
 function hideLetterAnimation() {
-  pendingPlaintext = "";
-  isLetterRevealed = false;
-  els.letterEnvelope?.classList.remove("is-open", "is-revealed");
-  els.letterStage?.classList.add("hidden");
+  closeLetterStage();
 }
 
 function buildRibbonDropdown() {
@@ -348,12 +285,6 @@ function initUI() {
 
   els.clearPngBtn?.addEventListener("click", () => setUploadedPng(null));
 
-  els.closeLetterBtn?.addEventListener("click", hideLetterAnimation);
-  els.letterStage?.addEventListener("click", (e) => {
-    if (e.target?.dataset?.closeLetter === "true") {
-      hideLetterAnimation();
-    }
-  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") hideLetterAnimation();
   });
@@ -426,8 +357,8 @@ function initUI() {
         passphrase: "",
       });
       els.decryptStatus.textContent =
-        "Dekripsi berhasil — klik kertas surat di tengah layar untuk membaca pesan.";
-      showLetterAnimation(plaintext);
+        "Dekripsi berhasil — klik amplop untuk membuka kertas surat.";
+      showLetterEnvelope(plaintext);
       state.lastInspect = {
         action: "decrypt_success",
         strictOrder: bundle.strictOrder,
